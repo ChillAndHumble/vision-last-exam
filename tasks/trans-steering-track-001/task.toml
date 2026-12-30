@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/trans-steering-track-001"
+version = "0.1.0"
+description = "Match 6 strictly masked grayscale Formula 1 cockpit steering-wheel + engine-audio clips (40.00 s each) to their 6 unlabeled scale-normalized 2D overhead circuit maps."
+keywords = ["vle", "superhuman-vision", "transportation", "motorsport", "f1", "steering", "odometry", "audio-visual", "super-decoding"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D06 Transportation & Aerospace"
+capability = "III. Super-Decoding"
+modality = "audio_visual"
+source_platform = "bilibili"
+source_id = "BV1TG411y7ar,BV1Uh41137Bv,BV1dP411z78G,BV1fT411Y7Xp,BV1Mz4y1n7Kt,BV1UB4y1f7bs"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "360x220"
+video_fps = 30
+video_duration_sec = 240.0
+reward_rule = "1 if all 6/6 masked cockpit steering-wheel videos are matched 1-to-1 to their exact unlabeled overhead circuit maps, otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

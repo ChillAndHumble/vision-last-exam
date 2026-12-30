@@ -1,0 +1,110 @@
+[
+  {
+    "video": "cockpit_01",
+    "circuit": "circuit_E",
+    "tag": "bahrain",
+    "name": "Bahrain (BH)",
+    "bvid": "BV1fT411Y7Xp",
+    "geojson": "bh-2002.geojson",
+    "t_start": 20.0,
+    "t_end": 60.0,
+    "crop": [
+      790,
+      845,
+      340,
+      210
+    ],
+    "mp4_bytes": 1443266,
+    "png_bytes": 27311
+  },
+  {
+    "video": "cockpit_02",
+    "circuit": "circuit_D",
+    "tag": "brazil",
+    "name": "Interlagos (BR)",
+    "bvid": "BV1TG411y7ar",
+    "geojson": "br-1940.geojson",
+    "t_start": 14.0,
+    "t_end": 54.0,
+    "crop": [
+      795,
+      845,
+      340,
+      210
+    ],
+    "mp4_bytes": 1115963,
+    "png_bytes": 26629
+  },
+  {
+    "video": "cockpit_03",
+    "circuit": "circuit_F",
+    "tag": "spa",
+    "name": "Spa-Francorchamps (BE)",
+    "bvid": "BV1dP411z78G",
+    "geojson": "be-1925.geojson",
+    "t_start": 24.0,
+    "t_end": 64.0,
+    "crop": [
+      785,
+      862,
+      340,
+      200
+    ],
+    "mp4_bytes": 1294439,
+    "png_bytes": 41204
+  },
+  {
+    "video": "cockpit_04",
+    "circuit": "circuit_B",
+    "tag": "austria",
+    "name": "Red Bull Ring (AT)",
+    "bvid": "BV1Mz4y1n7Kt",
+    "geojson": "at-1969.geojson",
+    "t_start": 14.0,
+    "t_end": 54.0,
+    "crop": [
+      785,
+      840,
+      340,
+      210
+    ],
+    "mp4_bytes": 1226819,
+    "png_bytes": 22295
+  },
+  {
+    "video": "cockpit_05",
+    "circuit": "circuit_C",
+    "tag": "australia",
+    "name": "Albert Park (AU)",
+    "bvid": "BV1Uh41137Bv",
+    "geojson": "au-1953.geojson",
+    "t_start": 14.0,
+    "t_end": 54.0,
+    "crop": [
+      790,
+      840,
+      340,
+      210
+    ],
+    "mp4_bytes": 1145238,
+    "png_bytes": 33090
+  },
+  {
+    "video": "cockpit_06",
+    "circuit": "circuit_A",
+    "tag": "qatar",
+    "name": "Lusail (QA)",
+    "bvid": "BV1UB4y1f7bs",
+    "geojson": "qa-2004.geojson",
+    "t_start": 16.0,
+    "t_end": 56.0,
+    "crop": [
+      795,
+      840,
+      340,
+      210
+    ],
+    "mp4_bytes": 1253668,
+    "png_bytes": 32851
+  }
+]
