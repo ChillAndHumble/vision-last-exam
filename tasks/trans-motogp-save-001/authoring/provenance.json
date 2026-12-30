@@ -1,0 +1,149 @@
+{
+  "task_id": "trans-motogp-save-001",
+  "license": "Bilibili-Academic-Research",
+  "face_policy": "strict_zero_face",
+  "crop_filter": "crop=1344:756:288:162,scale=640:360:flags=lanczos,fps=25",
+  "codec": "libx264 -preset slow -crf 23 -pix_fmt yuv420p -an -map_metadata -1 -fflags +bitexact -movflags +faststart",
+  "shuffle_seed": 20261231,
+  "livery_balance": {
+    "refs": "1 Repsol #93 save, 1 Repsol #93 crash",
+    "test_save": "3 Repsol #93 + 2 non-Repsol (white/yellow, red/yellow)",
+    "test_crash": "3 Repsol #93 + 2 non-Repsol (dark blue Yamaha, black/orange)"
+  },
+  "refs": [
+    {
+      "id": "ref_01",
+      "label": "save",
+      "source_bvid": "BV1CQ4y1x767",
+      "t_start_sec": 261.2,
+      "t_end_sec": 264.6,
+      "duration_sec": 3.4,
+      "frames": 85,
+      "livery": "repsol_93",
+      "note": "Repsol #93 full-side front-tuck elbow save through recovery"
+    },
+    {
+      "id": "ref_02",
+      "label": "crash",
+      "source_bvid": "BV1kV4y1z7Zv",
+      "t_start_sec": 46.3,
+      "t_end_sec": 49.5,
+      "duration_sec": 3.2,
+      "frames": 80,
+      "livery": "repsol_93",
+      "note": "Repsol #93 front-tuck lowside through slide-out"
+    }
+  ],
+  "tests": [
+    {
+      "id": "shot_01",
+      "label": "save",
+      "source_bvid": "BV1CQ4y1x767",
+      "t_start_sec": 211.2,
+      "t_end_sec": 212.6,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "repsol_93",
+      "gt_note": "Valencia extreme elbow save; stands bike upright by 214.6 s"
+    },
+    {
+      "id": "shot_02",
+      "label": "crash",
+      "source_bvid": "BV1FF411x7WJ",
+      "t_start_sec": 3.2,
+      "t_end_sec": 4.6,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "repsol_93",
+      "gt_note": "Mandalika highside; rider launched vertically by 5.5 s"
+    },
+    {
+      "id": "shot_03",
+      "label": "crash",
+      "source_bvid": "BV1Lc411G7aX",
+      "t_start_sec": 103.2,
+      "t_end_sec": 104.6,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "blue_yam",
+      "gt_note": "Dark blue Yamaha lowside/highside; rider airborne by 105.5 s"
+    },
+    {
+      "id": "shot_04",
+      "label": "crash",
+      "source_bvid": "BV1Lc411G7aX",
+      "t_start_sec": 47.8,
+      "t_end_sec": 49.2,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "repsol_93",
+      "gt_note": "Jerez rear slow-mo highside; rider ejected by 50.1 s"
+    },
+    {
+      "id": "shot_05",
+      "label": "crash",
+      "source_bvid": "BV1Fs4y1f7et",
+      "t_start_sec": 25.45,
+      "t_end_sec": 26.85,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "repsol_93",
+      "gt_note": "Buriram mid-distance highside; rider launched by 27.25 s"
+    },
+    {
+      "id": "shot_06",
+      "label": "save",
+      "source_bvid": "BV1CQ4y1x767",
+      "t_start_sec": 132.5,
+      "t_end_sec": 133.9,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "repsol_93",
+      "gt_note": "Mid-distance highside/tuck save; rides smoothly through 135.4 s"
+    },
+    {
+      "id": "shot_07",
+      "label": "save",
+      "source_bvid": "BV1xMBsBBEwS",
+      "t_start_sec": 14.1,
+      "t_end_sec": 15.5,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "wht_yel",
+      "gt_note": "White/yellow rear buck/leg-off save; settles cleanly by 17.0 s"
+    },
+    {
+      "id": "shot_08",
+      "label": "save",
+      "source_bvid": "BV1CQ4y1x767",
+      "t_start_sec": 19.1,
+      "t_end_sec": 20.5,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "repsol_93",
+      "gt_note": "Extreme front-tuck elbow save; continues through corner past 22.0 s"
+    },
+    {
+      "id": "shot_09",
+      "label": "crash",
+      "source_bvid": "BV1Lc411G7aX",
+      "t_start_sec": 116.05,
+      "t_end_sec": 117.45,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "orange_blk",
+      "gt_note": "Straight-on rear wobble highside; bike flips by 117.85-118.35 s"
+    },
+    {
+      "id": "shot_10",
+      "label": "save",
+      "source_bvid": "BV1XT4y1R7Lh",
+      "t_start_sec": 144.8,
+      "t_end_sec": 146.2,
+      "duration_sec": 1.4,
+      "frames": 35,
+      "livery": "red_yel",
+      "gt_note": "Misano #9 leg-off highside save; rider back on seat by 149.7 s"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/trans-motogp-save-001"
+version = "0.1.0"
+description = "Predict whether 10 early-truncated motorcycle cornering instability clips (1.40 s, silent video) end in a save or a crash, calibrated by 2 full-outcome reference clips."
+keywords = ["vle", "superhuman-vision", "motorcycle", "motorsport", "dynamics", "micro-perception", "silent-video"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D06 Transportation & Aerospace"
+capability = "I. Micro-Perception"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV1CQ4y1x767,BV1kV4y1z7Zv,BV1FF411x7WJ,BV1Lc411G7aX,BV1Fs4y1f7et,BV1xMBsBBEwS,BV1XT4y1R7Lh"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "640x360"
+video_fps = 25
+video_duration_sec = 20.6
+reward_rule = "1 if all 10/10 truncated motorcycle-instability clips are correctly classified as save or crash, otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
