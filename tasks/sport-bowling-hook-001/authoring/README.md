@@ -24,7 +24,7 @@ Ground truth was verified independently against BOTH (a) the broadcast zoomed pi
 | `shot_04.mp4` | `T_G2_34` | Troup | G2 F1 | `1561.80–1563.00` | `1.20` | `1563.95` | `strike` |
 | `shot_05.mp4` | `T_G2_59` | Troup | G2 F9 | `2335.50–2336.70` | `1.20` | `2337.65` | `strike` |
 | `shot_06.mp4` | `T_G2_39` | Troup | G2 F4 | `1731.50–1732.70` | `1.20` | `1733.55` | `non_strike` (9-count) |
-| `shot_07.mp4` | `T_G1_09` | Troup | G1 F2 | `420.00–421.20` | `1.20` | `422.10` | `strike` |
+| `shot_07.mp4` | `T_G1_28` | Troup | G1 F8 | `1186.55–1187.75` | `1.20` | `1188.80` | `strike` |
 | `shot_08.mp4` | `S_G2_45` | Simonsen | G2 F4 | `1857.65–1858.85` | `1.20` | `1859.25` | `strike` |
 | `shot_09.mp4` | `S_G2_37` | Simonsen | G2 F2 | `1644.85–1646.05` | `1.20` | `1646.95` | `strike` |
 | `shot_10.mp4` | `S_G1_14` | Simonsen | G1 F4 | `652.70–653.90` | `1.20` | `654.45` | `non_strike` (9-count, 4-pin) |
@@ -35,14 +35,14 @@ Across `shot_01..shot_10`:
 - Outcome balance: `5 strike`, `5 non_strike`.
 - Bowler × outcome balance: **exact 50.0% chance** (`3 Troup + 2 Simonsen` in `strike`, `3 Troup + 2 Simonsen` in `non_strike`; zero mutual information with bowler identity).
 - Test-clip order shuffled with fixed seed `20261230`.
-- Total assets size: `1.60 MiB` (`19.60 s` total duration, 12 video-only MP4 streams, 0 audio streams).
+- Total assets size: `1.61 MiB` (`19.60 s` total duration, 12 video-only MP4 streams, 0 audio streams).
 
-Run `python3 tasks/sport-bowling-hook-001/authoring/shortcut_audit.py` to reproduce all non-semantic baselines (all score `reward = 0`, max LOO accuracy `6/10` = `60.0%`):
-- `file_size_bytes (LOO)`: `6/10` (`reward=0`)
-- `lower_frame_bowler_color (1-NN / logreg)`: `6/10` / `7/10` (`reward=0`)
-- `upper_and_bg_color (1-NN / logreg)`: `3/10` / `4/10` (`reward=0`)
+Run `python3 tasks/sport-bowling-hook-001/authoring/shortcut_audit.py` to reproduce all 12 LOO baselines (hard gate: all `reward = 0`; all 10 non-semantic/color/metadata baselines `<= 6/10`, while intended geometric ball-trajectory extrapolation reaches `8/10`, `reward = 0`):
+- `file_size_bytes (LOO)`: `3/10` (`reward=0`)
+- `lower_frame_bowler_color (1-NN / logreg)`: `4/10` / `5/10` (`reward=0`)
+- `upper_and_bg_color (1-NN / logreg)`: `5/10` / `4/10` (`reward=0`)
 - `ball_final_x_centroid (LOO)`: `0/10` (`reward=0`)
-- `linear_extrap_x (LOO)` / `linear_extrap_dist_center (LOO)`: `3/10` / `3/10` (`reward=0`)
-- `ball_speed_dy_dt (LOO)` / `motion_energy (LOO)`: `4/10` / `6/10` (`reward=0`)
-- `camera_zoom_rate_proxy (1-NN / logreg)`: `5/10` / `4/10` (`reward=0`)
-- `combined_features (1-NN / 3-NN / L2 logreg)`: `5/10` / `5/10` / `5/10` (`reward=0`)
+- `linear_extrap_x (LOO)` / `linear_extrap_dist_center (LOO)`: `8/10` / `8/10` (`reward=0`, ball trajectory physics proxy — misses 2 hooking deliveries)
+- `ball_speed_dy_dt (LOO)` / `motion_energy (LOO)`: `0/10` / `6/10` (`reward=0`)
+- `camera_zoom_rate_proxy (1-NN / logreg)`: `4/10` / `1/10` (`reward=0`)
+- `combined_features (1-NN / 3-NN / L2 logreg)`: `5/10` / `4/10` / `4/10` (`reward=0`)
