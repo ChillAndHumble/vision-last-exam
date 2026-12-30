@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-baseball-homerun-001"
+version = "0.1.0"
+description = "Predict whether 10 early-truncated baseball fly-ball clips (1.40 s, center-field camera video + 48 kHz bat-crack audio) result in a home_run or a flyout, calibrated by 2 full-play reference clips in the same stadium."
+keywords = ["vle", "superhuman-vision", "sports", "baseball", "home-run", "audio-visual", "super-decoding"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+capability = "III. Super-Decoding"
+modality = "audio_visual"
+source_platform = "bilibili"
+source_id = "BV1CyeG68Et2,BV1jm12zdE6r"
+source_license = "Bilibili-Academic-Research"
+face_policy = "public_video_exception"
+audio_removed = false
+video_resolution = "640x576"
+video_fps = 30
+video_duration_sec = 27.0
+reward_rule = "1 if all 10/10 truncated baseball fly-ball clips are correctly classified as home_run or flyout, otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
