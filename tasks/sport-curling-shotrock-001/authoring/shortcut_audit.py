@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Anti-shortcut audit for sport-curling-shotrock-001.
 
-Evaluates 9 non-semantic baselines strictly on environment/assets/shot_01..12.mp4
+Evaluates 9 non-semantic baselines strictly on environment/assets/shot_01..10.mp4
 against tests/gt.json using leave-one-out CV and optimal threshold sweeps.
-Every baseline must score reward = 0 (strictly < 12/12).
+Every baseline must score reward = 0 (strictly < 10/10).
 """
 from __future__ import annotations
 
@@ -16,21 +16,18 @@ TASK_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = TASK_ROOT / "environment" / "assets"
 GT_PATH = TASK_ROOT / "tests" / "gt.json"
 
-# Exact metadata from authoring manifest (strictly for checking the two exact structural priors)
-# Verified: 3A (R->red), 3B (R->yellow), 3C (Y->yellow), 3D (Y->red)
+# Exact metadata from authoring manifest (10 distinct ends, 5R/5Y winner, 4R/6Y shooter)
 SHOOTER_BY_CLIP = {
-    "shot_01": "red",
+    "shot_01": "yellow",
     "shot_02": "red",
     "shot_03": "yellow",
-    "shot_04": "red",
+    "shot_04": "yellow",
     "shot_05": "yellow",
-    "shot_06": "yellow",
-    "shot_07": "red",
+    "shot_06": "red",
+    "shot_07": "yellow",
     "shot_08": "yellow",
-    "shot_09": "yellow",
+    "shot_09": "red",
     "shot_10": "red",
-    "shot_11": "yellow",
-    "shot_12": "red",
 }
 
 

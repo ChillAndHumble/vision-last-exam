@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/sport-curling-shotrock-001"
 version = "0.1.0"
-description = "Predict final shot rock (red vs yellow) for 12 early-truncated overhead Olympic curling clips (1.60 s, silent video), balanced across shooter color and flip/hold outcomes, calibrated by 2 full overhead reference clips."
+description = "Predict final shot rock (red vs yellow) for 10 early-truncated overhead Olympic curling clips (1.60 s, silent video) from 10 distinct ends, calibrated by 2 full overhead reference clips."
 keywords = ["vle", "superhuman-vision", "sports", "curling", "physics", "collision", "super-decoding", "silent-video"]
 
 [metadata]
@@ -22,8 +22,8 @@ face_policy = "strict_zero_face"
 audio_removed = true
 video_resolution = "512x512"
 video_fps = 25
-video_duration_sec = 30.4
-reward_rule = "1 if all 12/12 truncated curling throws correctly predict final shot rock (red or yellow), otherwise 0."
+video_duration_sec = 27.2
+reward_rule = "1 if all 10/10 truncated curling throws correctly predict final shot rock (red or yellow), otherwise 0."
 
 [agent]
 timeout_sec = 7200
