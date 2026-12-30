@@ -1,0 +1,10 @@
+{
+  "mapping": {
+    "video_01": "audio_E",
+    "video_02": "audio_D",
+    "video_03": "audio_F",
+    "video_04": "audio_B",
+    "video_05": "audio_C",
+    "video_06": "audio_A"
+  }
+}

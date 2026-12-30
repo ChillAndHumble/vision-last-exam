@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/music-conductor-sync-001"
+version = "0.1.0"
+description = "Match 6 silent conductor-only symphony video clips from the same concert and camera framing to their 6 shuffled native 44.1 kHz orchestral audio recordings."
+keywords = ["vle", "superhuman-vision", "music", "conducting", "orchestra", "audio-visual", "cross-modal-sync", "micro-perception"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D09 Music & Acoustics"
+capability = "I. Micro-Perception"
+modality = "audio_visual"
+source_platform = "bilibili"
+source_id = "BV1Zh411X7cQ"
+source_license = "Bilibili-Academic-Research"
+face_policy = "public_video_exception"
+audio_removed = false
+video_resolution = "896x350"
+video_fps = 30
+video_duration_sec = 60.0
+reward_rule = "1 if all 6/6 silent conductor videos are matched 1-to-1 to their exact native orchestral audio recordings, otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

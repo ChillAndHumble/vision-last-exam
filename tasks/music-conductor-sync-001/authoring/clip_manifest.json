@@ -1,0 +1,62 @@
+[
+  {
+    "video": "video_01",
+    "audio": "audio_E",
+    "shot_idx": 6,
+    "t_start": 522.8,
+    "t_end": 532.8,
+    "desc": "Mvt II excerpt A (08:42.8-08:52.8)",
+    "mp4_bytes": 688866,
+    "wav_bytes": 882044
+  },
+  {
+    "video": "video_02",
+    "audio": "audio_D",
+    "shot_idx": 1,
+    "t_start": 165.8,
+    "t_end": 175.8,
+    "desc": "Mvt I excerpt A (02:45.8-02:55.8)",
+    "mp4_bytes": 752106,
+    "wav_bytes": 882044
+  },
+  {
+    "video": "video_03",
+    "audio": "audio_F",
+    "shot_idx": 4,
+    "t_start": 341.8,
+    "t_end": 351.8,
+    "desc": "Mvt I excerpt C (05:41.8-05:51.8)",
+    "mp4_bytes": 734622,
+    "wav_bytes": 882044
+  },
+  {
+    "video": "video_04",
+    "audio": "audio_B",
+    "shot_idx": 15,
+    "t_start": 1057.2,
+    "t_end": 1067.2,
+    "desc": "Mvt II excerpt B (17:37.2-17:47.2)",
+    "mp4_bytes": 591096,
+    "wav_bytes": 882044
+  },
+  {
+    "video": "video_05",
+    "audio": "audio_C",
+    "shot_idx": 2,
+    "t_start": 183.8,
+    "t_end": 193.8,
+    "desc": "Mvt I excerpt B (03:03.8-03:13.8)",
+    "mp4_bytes": 654267,
+    "wav_bytes": 882044
+  },
+  {
+    "video": "video_06",
+    "audio": "audio_A",
+    "shot_idx": 25,
+    "t_start": 2131.3,
+    "t_end": 2141.3,
+    "desc": "Mvt IV excerpt A (35:31.3-35:41.3)",
+    "mp4_bytes": 661312,
+    "wav_bytes": 882044
+  }
+]
