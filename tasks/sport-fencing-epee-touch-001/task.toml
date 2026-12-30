@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-fencing-epee-touch-001"
+version = "0.1.0"
+description = "Adjudicate 10 real competitive epee fencing exchanges (left_only, right_only, double_touch) from synchronized 30 fps video and 48 kHz piste audio with all scoring lights and scoreboards removed."
+keywords = ["vle", "superhuman-vision", "sport", "fencing", "epee", "audio-visual", "micro-perception"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+capability = "I. Micro-Perception"
+modality = "audio_visual"
+source_platform = "bilibili"
+source_id = "BV1Rq4y1g7bF"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "1024x358"
+video_fps = 30
+video_duration_sec = 20.0
+reward_rule = "1 for exact match on all 10 epee bout outcomes (left_only / right_only / double_touch), otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
