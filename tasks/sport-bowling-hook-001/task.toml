@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-bowling-hook-001"
+version = "0.1.0"
+description = "Predict whether 10 early-truncated first-ball bowling deliveries (1.20 s, silent video) result in a strike or non_strike, calibrated by 2 full-lane reference deliveries on the same tournament oil pattern."
+keywords = ["vle", "superhuman-vision", "sports", "bowling", "trajectory", "hook", "super-decoding", "silent-video"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "bilibili"
+source_id = "BV1kP4y1x7Fk"
+source_license = "Bilibili-Academic-Research"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "448x496"
+video_fps = 30
+video_duration_sec = 19.6
+reward_rule = "1 if all 10/10 truncated first-ball bowling deliveries are correctly classified as strike or non_strike, otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
