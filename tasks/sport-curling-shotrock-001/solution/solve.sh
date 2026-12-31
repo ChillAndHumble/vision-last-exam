@@ -4,15 +4,15 @@ WORKSPACE_DIR="${VLE_WORKSPACE_DIR:-/workspace}"
 cat <<'EOF' > "${WORKSPACE_DIR}/answer.json"
 {
   "predictions": {
-    "shot_01": "yellow",
-    "shot_02": "red",
-    "shot_03": "yellow",
-    "shot_04": "red",
+    "shot_01": "red",
+    "shot_02": "yellow",
+    "shot_03": "red",
+    "shot_04": "yellow",
     "shot_05": "yellow",
-    "shot_06": "yellow",
-    "shot_07": "red",
-    "shot_08": "yellow",
-    "shot_09": "red",
+    "shot_06": "red",
+    "shot_07": "yellow",
+    "shot_08": "red",
+    "shot_09": "yellow",
     "shot_10": "red"
   }
 }

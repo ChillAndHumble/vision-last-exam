@@ -19,14 +19,14 @@ GT_PATH = TASK_ROOT / "tests" / "gt.json"
 # Exact metadata from authoring manifest (10 distinct ends, 5R/5Y winner, 4R/6Y shooter)
 SHOOTER_BY_CLIP = {
     "shot_01": "yellow",
-    "shot_02": "red",
-    "shot_03": "yellow",
-    "shot_04": "yellow",
+    "shot_02": "yellow",
+    "shot_03": "red",
+    "shot_04": "red",
     "shot_05": "yellow",
-    "shot_06": "red",
+    "shot_06": "yellow",
     "shot_07": "yellow",
-    "shot_08": "yellow",
-    "shot_09": "red",
+    "shot_08": "red",
+    "shot_09": "yellow",
     "shot_10": "red",
 }
 

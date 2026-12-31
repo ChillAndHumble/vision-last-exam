@@ -13,7 +13,7 @@ Use these two complete throws (`5.60 s` each) to calibrate the ice speed, curl b
 
 ## Test Clips
 
-The following 10 clips (`shot_01.mp4` through `shot_10.mp4`, `1.60 s` each) are independent throws drawn from **10 distinct ends** of the same match, truncated before the throw finishes (prior to final collision and/or stopping).
+The following 10 clips (`shot_01.mp4` through `shot_10.mp4`, `2.40 s` each) are independent throws drawn from **10 distinct ends** of the same match, truncated before the throw finishes (prior to final collision and/or stopping).
 
 For each test clip, predict which team owns **shot rock** once all stones stop moving:
 - `"red"` — a red-handled stone finishes closest to the exact center of the button
