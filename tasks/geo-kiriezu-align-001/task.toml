@@ -21,7 +21,7 @@ image_resolution = "512x512"
 reward_rule = "binary pass/fail {0, 1}: 1 iff all 10 Edo Kiriezu woodblock street-map crops (kiriezu_01..10.png) are matched 1-to-1 in a valid bijection to their exact modern label-free OpenStreetMap street-and-waterway crops (modern_A..J.png)"
 
 [agent]
-timeout_sec = 1800
+timeout_sec = 3600
 
 [environment]
 build_timeout_sec = 600
