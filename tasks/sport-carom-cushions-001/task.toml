@@ -22,7 +22,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 video_resolution = "592x322"
 video_fps = 30
-video_duration_sec = 20.65
+video_duration_sec = 21.75
 reward_rule = "1 if all 10/10 exact ordered 3-cushion sequences over {T, B, L, R} match ground truth, otherwise 0."
 
 [agent]

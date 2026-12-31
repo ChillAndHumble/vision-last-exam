@@ -20,8 +20,8 @@ rail)│                                │rail)
 ```
 
 In every clip:
-- There are three balls: **white** (always the **cue ball**), **yellow**, and **red**.
-- Each clip starts strictly on the overhead view showing the shot setup/stroke and ends **strictly before the white cue ball contacts its first cushion** (around `130–140 ms` / `4` frames prior to first rail impact).
+- There are three balls: **white** (always the **cue ball** struck by the player), **yellow**, and **red**.
+- Each clip starts strictly on the overhead view showing the shot setup/stroke and ends **strictly before the white cue ball contacts its first cushion** (around `130–140 ms` / `4` frames prior to first rail impact). Depending on the shot, the first object-ball collision (when present) may occur either shortly before or shortly after truncation, while some shots hit a cushion first.
 
 ## Your Task
 
