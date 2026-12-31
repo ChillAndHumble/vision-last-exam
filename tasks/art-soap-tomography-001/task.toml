@@ -20,9 +20,9 @@ source_id = "mid:1914564754"
 source_license = "Bilibili-Academic-Research"
 face_policy = "strict_zero_face"
 audio_removed = true
-video_resolution = "480x280"
+video_resolution = "480x252"
 video_fps = 10
-video_duration_sec = 257.0
+video_duration_sec = 253.0
 reward_rule = "1 if all 10/10 silent loaf-mold pouring clips are injectively matched to their exact vertical cut bar cross-section among the 18 grayscale candidates, otherwise 0."
 
 [agent]

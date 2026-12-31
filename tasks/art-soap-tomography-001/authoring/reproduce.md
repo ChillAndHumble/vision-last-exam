@@ -20,7 +20,7 @@ Single-creator studio overhead cold-process soap tutorials and raw wire-cut vide
 
 ## Preprocessing
 
-- Videos (`clip_01.mp4`–`clip_10.mp4`): uniform crop `480x280` at `(x=0, y=196)` (removes top watermark, any top-left PiP, and bottom subtitles; `strict_zero_face`), uniform temporal compression to `24–26 s`, `10 fps`, silent CBR `450 kbps` `libx264` (`yuv420p`, `-an -map_metadata -1 -fflags +bitexact -movflags +faststart`), `start_time = 0.000000`.
+- Videos (`clip_01.mp4`–`clip_10.mp4`): uniform crop `480x252` at `(x=0, y=224)` (removes top watermark, any top-left PiP, overhead captions, and bottom subtitles; `strict_zero_face`), uniform temporal compression to `24–26 s`, `10 fps`, silent CBR `450 kbps` `libx264` (`yuv420p`, `-an -map_metadata -1 -fflags +bitexact -movflags +faststart`), `start_time = 0.000000`.
 - Candidate cross-sections (`bar_A.png`–`bar_R.png`): tight interior face crop (excluding ruler ticks, cut wires, seams, and hands), rotated upright (`z = H` at top edge), resized to `320x320` 8-bit grayscale (`L`), iteratively standardized to global `mean ≈ 128.0`, `std ≈ 44.0`, stripped of metadata.
 
 ## Audit
