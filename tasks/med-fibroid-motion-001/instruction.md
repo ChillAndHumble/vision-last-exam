@@ -24,16 +24,16 @@ Synthetic placeholder example (values are illustrative only, not answers):
 ```json
 {
   "matches": {
-    "clip_01": "cand_P",
-    "clip_02": "cand_O",
-    "clip_03": "cand_N",
-    "clip_04": "cand_M",
-    "clip_05": "cand_L",
-    "clip_06": "cand_K",
-    "clip_07": "cand_J",
-    "clip_08": "cand_I",
-    "clip_09": "cand_H",
-    "clip_10": "cand_G"
+    "clip_01": "<cand_id>",
+    "clip_02": "<cand_id>",
+    "clip_03": "<cand_id>",
+    "clip_04": "<cand_id>",
+    "clip_05": "<cand_id>",
+    "clip_06": "<cand_id>",
+    "clip_07": "<cand_id>",
+    "clip_08": "<cand_id>",
+    "clip_09": "<cand_id>",
+    "clip_10": "<cand_id>"
   }
 }
 ```
