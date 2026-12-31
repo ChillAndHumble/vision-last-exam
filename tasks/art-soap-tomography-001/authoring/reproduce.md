@@ -41,3 +41,11 @@ Single-creator studio overhead cold-process soap tutorials and raw wire-cut vide
 ## Audit
 
 Run `python authoring/shortcut_audit.py` to reproduce all metadata, pixel/border/corner, HSV color-mask, container `start_time`/duration, classical-CV, 1D kymograph vertical-profile (normal/flipped), layer-transition-count, and constant-answer audits.
+
+## Frontier Self-Evaluation (v4)
+
+- **Model / Harness:** `Gemini Helium (High)` in isolated blind worker (Antigravity harness, Python/OpenCV/NumPy/SciPy/PIL/ffmpeg code execution enabled, `web_search = 0`, zero board/repo access).
+- **Blind bundle SHA-256:** `6617f882bcf0e7b9f92ed5fb5a5047f9f16980e817850d8679b85c6a27ade8ef` (`instruction.md` + 10 videos + 18 bars).
+- **Result:** **`reward = 0` (`2/10` exact matches)** in ~13 min (17 Python scripts); full per-item log in `authoring/self_eval_v4.json`.
+  - Correct: `clip_01 -> bar_R`, `clip_02 -> bar_F`.
+  - Confused: `clip_03 -> bar_M` (`bar_B`), `clip_04 -> bar_A` (`bar_M`), `clip_05 -> bar_L` (`bar_I`), `clip_06 -> bar_K` (`bar_A`), `clip_07 -> bar_O` (`bar_E`), `clip_08 -> bar_E` (`bar_G`), `clip_09 -> bar_I` (`bar_K`), `clip_10 -> bar_B` (`bar_C`).
