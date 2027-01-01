@@ -1,14 +1,8 @@
 #!/usr/bin/env python3
-"""Exhaustive anti-shortcut & physics-baseline audit for sport-carom-cushions-001.
+"""Exhaustive anti-shortcut & physics-baseline audit for sport-carom-cushions-001 (v3).
 
-Runs directly on environment/assets/clip_01.mp4..clip_10.mp4:
-- Detects the white cue ball strictly from each truncated overhead clip via background
-  subtraction + HSV filtering + nearest-neighbor velocity continuity.
-- Evaluates zero-spin specular elastic billiard raycasters (tail = 2, 3, 4, 5, 6, 8 frames).
-- Evaluates physical restitution sweep (e_perp in [0.70, 1.00], e_tang in [0.75, 1.05], dtheta=0).
-- Evaluates leave-one-out CV and in-sample oracle 3-param (e_perp, e_tang, dtheta) sweeps.
-- Evaluates majority-sequence prior, first-cushion + empirical mode, and metadata baselines.
-Asserts max_reward == 0 across every baseline.
+Joint metric: exact ordered [C1, C2, C3] AND |c3_pos - gt_c3_pos| <= 0.05.
+Runs directly on environment/assets/clip_01.mp4..clip_10.mp4 and asserts max_reward == 0.
 """
 import json
 import math
@@ -22,17 +16,19 @@ ASSETS = TASK_DIR / "environment" / "assets"
 GT = json.loads((TASK_DIR / "tests" / "gt.json").read_text(encoding="utf-8"))["predictions"]
 CLIPS = [f"clip_{i:02d}" for i in range(1, 11)]
 
-# Inner playing-felt bounds inside the standardized 592x322 rail-inclusive crop
-FX0, FY0, FX1, FY1 = 16.0, 16.0, 576.0, 306.0
-FW, FH = FX1 - FX0, FY1 - FY0
-BALL_R = 6.5
+# Calibrated inner cushion-nose rectangle in 592x322 coords
+XL, XR, YT, YB = 25.5, 567.0, 25.5, 297.5
+FW, FH = XR - XL, YB - YT
+BALL_R = 5.5
+C3_TOL = 0.05
 
 
-def trace_3(x: float, y: float, vx: float, vy: float, ep: float = 1.0, et: float = 1.0, dtheta_deg: float = 0.0) -> list[str]:
+def trace_3(x: float, y: float, vx: float, vy: float, ep: float = 1.0, et: float = 1.0, dtheta_deg: float = 0.0) -> tuple[list[str], float]:
     seq: list[str] = []
     cx, cy, cvx, cvy = x, y, vx, vy
     ca, sa = math.cos(math.radians(dtheta_deg)), math.sin(math.radians(dtheta_deg))
-    for _ in range(3):
+    c3_pos = 0.5
+    for step in range(3):
         ts = []
         if cvx < -1e-6:
             ts.append(((BALL_R - cx) / cvx, "L"))
@@ -49,13 +45,16 @@ def trace_3(x: float, y: float, vx: float, vy: float, ep: float = 1.0, et: float
         cx += cvx * tm
         cy += cvy * tm
         seq.append(side)
+        if step == 2:
+            c3_pos = (cx / FW) if side in ("T", "B") else (cy / FH)
+            c3_pos = max(0.0, min(1.0, c3_pos))
         if side in ("L", "R"):
             cvx, cvy = -cvx * ep, cvy * et
         else:
             cvy, cvx = -cvy * ep, cvx * et
         if dtheta_deg != 0.0:
             cvx, cvy = ca * cvx - sa * cvy, sa * cvx + ca * cvy
-    return seq
+    return seq, c3_pos
 
 
 def track_white_cue(mp4_path: Path) -> tuple[list[tuple[float, float]], int, float]:
@@ -66,10 +65,10 @@ def track_white_cue(mp4_path: Path) -> tuple[list[tuple[float, float]], int, flo
         ok, fr = cap.read()
         if not ok:
             break
-        frs.append(fr[int(FY0):int(FY1), int(FX0):int(FX1)])
+        frs.append(fr[int(YT):int(YB) + 1, int(XL):int(XR) + 1])
     cap.release()
     bg = np.median(np.stack(frs[::max(1, len(frs) // 10)], axis=0), axis=0).astype(np.float32)
-    h, w = int(FH), int(FW)
+    h, w = frs[0].shape[:2]
 
     cands = []
     for fr in frs:
@@ -91,8 +90,6 @@ def track_white_cue(mp4_path: Path) -> tuple[list[tuple[float, float]], int, flo
                 cs.append((float(ct[i][0]), float(ct[i][1])))
         cands.append(cs)
 
-    # Track moving white cue ball backward from the final frame!
-    # Pick final-frame candidate closest to a cushion edge (or with highest displacement)
     tracks = []
     for fi, cs in enumerate(cands):
         used = set()
@@ -116,7 +113,6 @@ def track_white_cue(mp4_path: Path) -> tuple[list[tuple[float, float]], int, flo
             if j not in used:
                 tracks.append({"pts": [(fi, cx, cy)], "last": fi})
 
-    # Prefer track reaching closest to the final frames with high total path length
     def score_tr(tr):
         ps = tr["pts"]
         if len(ps) < 4:
@@ -155,11 +151,12 @@ def main() -> None:
 
     results = []
 
-    def report(name: str, preds: dict[str, list[str]]) -> None:
-        hits = sum(1 for c in CLIPS if preds.get(c) == GT[c])
-        rew = 1 if hits == len(CLIPS) else 0
-        results.append((name, hits, rew))
-        print(f"{name:40s}: {hits:2d}/10  reward={rew}")
+    def report(name: str, preds: dict[str, tuple[list[str], float]]) -> None:
+        seq_h = sum(1 for c in CLIPS if preds[c][0] == GT[c]["cushions"])
+        jnt_h = sum(1 for c in CLIPS if preds[c][0] == GT[c]["cushions"] and abs(preds[c][1] - GT[c]["c3_pos"]) <= C3_TOL)
+        rew = 1 if jnt_h == len(CLIPS) else 0
+        results.append((name, seq_h, jnt_h, rew))
+        print(f"{name:42s}: seq={seq_h:2d}/10  joint={jnt_h:2d}/10  reward={rew}")
 
     # 1. Zero-spin specular raycasters across tail windows
     for kw in [2, 3, 4, 5, 6, 8]:
@@ -172,25 +169,21 @@ def main() -> None:
     for ep in np.linspace(0.70, 1.00, 13):
         for et in np.linspace(0.75, 1.05, 13):
             preds = {c: trace_3(*states3[c], float(ep), float(et), 0.0) for c in CLIPS}
-            hits = sum(1 for c in CLIPS if preds[c] == GT[c])
-            if hits > best_phys[0]:
-                best_phys = (hits, (round(float(ep), 3), round(float(et), 3)), preds)
+            jh = sum(1 for c in CLIPS if preds[c][0] == GT[c]["cushions"] and abs(preds[c][1] - GT[c]["c3_pos"]) <= C3_TOL)
+            if jh > best_phys[0]:
+                best_phys = (jh, (round(float(ep), 3), round(float(et), 3)), preds)
     report(f"phys_restit_oracle{best_phys[1]}", best_phys[2])
 
     # 3. Unconstrained 3-param (ep, et, dtheta) in-sample oracle & LOO-CV (tail=3f)
     grid_ep = np.linspace(0.50, 1.05, 12)
     grid_et = np.linspace(0.50, 1.20, 15)
     grid_dt = [-20.0, -15.0, -10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0]
-
-    # Precompute prediction matrix (params x clips)
-    best_ora = (-1, None, {})
-    loo_correct = 0
-    param_hits = []
     params = [(float(ep), float(et), float(dt)) for ep in grid_ep for et in grid_et for dt in grid_dt]
     mat = np.zeros((len(params), len(CLIPS)), dtype=np.int8)
     for pi, (ep, et, dt) in enumerate(params):
         for ci, c in enumerate(CLIPS):
-            if trace_3(*states3[c], ep, et, dt) == GT[c]:
+            sq, cp = trace_3(*states3[c], ep, et, dt)
+            if sq == GT[c]["cushions"] and abs(cp - GT[c]["c3_pos"]) <= C3_TOL:
                 mat[pi, ci] = 1
     totals = mat.sum(axis=1)
     bi = int(np.argmax(totals))
@@ -199,35 +192,40 @@ def main() -> None:
 
     loo_preds = {}
     for ci, c in enumerate(CLIPS):
-        train_totals = totals - mat[:, ci]
-        ti = int(np.argmax(train_totals))
+        ti = int(np.argmax(totals - mat[:, ci]))
         loo_preds[c] = trace_3(*states3[c], *params[ti])
     report("loocv_3param_raycaster_t3", loo_preds)
 
-    # 4. Priors & metadata
-    seq_counts = Counter(tuple(GT[c]) for c in CLIPS)
+    # 4. Priors (majority seq + median c3_pos) & metadata
+    seq_counts = Counter(tuple(GT[c]["cushions"]) for c in CLIPS)
     maj_seq = list(seq_counts.most_common(1)[0][0])
-    report(f"majority_prior({''.join(maj_seq)})", {c: maj_seq for c in CLIPS})
+    med_c3 = float(np.median([GT[c]["c3_pos"] for c in CLIPS]))
+    report(f"majority_prior({''.join(maj_seq)},{med_c3:.2f})", {c: (maj_seq, med_c3) for c in CLIPS})
 
-    # First-cushion (from tail=3f) + empirical conditional mode
-    c1_pred = {c: (trace_3(*states3[c])[0] if trace_3(*states3[c]) else "T") for c in CLIPS}
+    # First-cushion + conditional mode seq + conditional mean c3_pos
+    c1_pred = {c: (trace_3(*states3[c])[0][0] if trace_3(*states3[c])[0] else "T") for c in CLIPS}
     cond_preds = {}
     for c in CLIPS:
         c1 = c1_pred[c]
-        opts = Counter(tuple(GT[k]) for k in CLIPS if GT[k][0] == c1)
-        cond_preds[c] = list(opts.most_common(1)[0][0]) if opts else maj_seq
-    report("c1_raycast_plus_cond_mode", cond_preds)
+        opts = [GT[k] for k in CLIPS if GT[k]["cushions"][0] == c1]
+        if opts:
+            sq = list(Counter(tuple(o["cushions"]) for o in opts).most_common(1)[0][0])
+            cp = float(np.mean([o["c3_pos"] for o in opts if o["cushions"] == sq]))
+            cond_preds[c] = (sq, cp)
+        else:
+            cond_preds[c] = (maj_seq, med_c3)
+    report("c1_raycast_plus_cond_mode_mean_c3", cond_preds)
 
-    # Size / duration rank correlation sanity
+    # Metadata rank sanity
+    unique_seqs = [list(s) for s in sorted(seq_counts.keys())]
     size_order = sorted(CLIPS, key=lambda c: meta[c][0])
     dur_order = sorted(CLIPS, key=lambda c: meta[c][1])
-    unique_seqs = [list(s) for s in sorted(seq_counts.keys())]
-    report("file_size_mod_seq", {c: unique_seqs[i % len(unique_seqs)] for i, c in enumerate(size_order)})
-    report("duration_mod_seq", {c: unique_seqs[i % len(unique_seqs)] for i, c in enumerate(dur_order)})
+    report("file_size_mod_seq", {c: (unique_seqs[i % len(unique_seqs)], med_c3) for i, c in enumerate(size_order)})
+    report("duration_mod_seq", {c: (unique_seqs[i % len(unique_seqs)], med_c3) for i, c in enumerate(dur_order)})
 
-    max_hits = max(h for _, h, _ in results)
-    max_rew = max(r for _, _, r in results)
-    print(f"\nSUMMARY: {len(results)} baselines tested, max={max_hits}/10, max_reward={max_rew}")
+    max_j = max(j for _, _, j, _ in results)
+    max_rew = max(r for _, _, _, r in results)
+    print(f"\nSUMMARY: {len(results)} baselines tested, max_joint={max_j}/10, max_reward={max_rew}")
     assert max_rew == 0, "A shortcut baseline achieved reward=1!"
 
 
